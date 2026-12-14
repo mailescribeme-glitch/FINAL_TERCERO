@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d6f42">
+<title>Proyecto Final · TIC's I · Cuaderno · Grupo 302</title>
+<style>
+  :root{
+    --verde:#1d6f42; --verde2:#217346; --verde3:#2e9e5b;
+    --verde-claro:#e8f5e9; --verde-borde:#c8e6c9;
+    --ambar:#d97706; --rojo:#dc2626; --gris:#64748b;
+    --fondo:#f1f5f9; --tarjeta:#ffffff; --borde:#e2e8f0;
+    --texto:#1e293b; --primary:#1d6f42; --secondary:#217346;
+    --accent:#e67e22;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',system-ui,Arial,sans-serif;
+    background:var(--fondo); color:var(--texto); line-height:1.55;
+  }
+  header.hero{
+    background:linear-gradient(135deg,#1d6f42 0%,#2e9e5b 100%);
+    color:#fff; padding:2rem 1rem 1.6rem; text-align:center;
+    border-radius:0 0 26px 26px; box-shadow:0 8px 24px rgba(29,111,66,.25);
+  }
+  header.hero h1{margin:0 0 .25rem; font-size:1.8rem; letter-spacing:-.5px;}
+  header.hero p{margin:.15rem 0; font-size:.95rem; opacity:.95;}
+  .encuadre{
+    background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
+    border-radius:14px; padding:.7rem 1.1rem; display:inline-block;
+    margin-top:.9rem; font-size:.85rem; backdrop-filter:blur(4px);
+  }
+  main{max-width:1040px; margin:1.6rem auto; padding:0 1rem;}
+  .card{
+    background:var(--tarjeta); border-radius:16px; padding:1.4rem 1.5rem;
+    box-shadow:0 4px 16px rgba(15,23,42,.06); margin-bottom:1.3rem;
+    border-top:4px solid var(--verde2);
+  }
+  .card.verde{border-top-color:var(--verde3);}
+  .card.ambar{border-top-color:var(--ambar);}
+  .card.rojo{border-top-color:var(--rojo);}
+  h2{color:var(--verde); margin:.1rem 0 .9rem; font-size:1.3rem;
+     border-bottom:2px solid var(--borde); padding-bottom:.45rem;}
+  h3{color:var(--verde2); margin:1.1rem 0 .45rem; font-size:1.05rem;}
+  label{font-weight:600; display:block; margin:.55rem 0 .25rem; font-size:.9rem;}
+  select,input[type=text],input[type=date]{
+    width:100%; padding:.65rem .85rem; border:2px solid var(--borde);
+    border-radius:10px; font-size:.98rem; background:#f8fafc; color:var(--texto);
+    transition:border .2s, box-shadow .2s; font-family:inherit;
+  }
+  select:focus,input[type=text]:focus,input[type=date]:focus{
+    outline:none; border-color:var(--verde3); box-shadow:0 0 0 3px rgba(46,158,91,.15);
+    background:#fff;
+  }
+  .btn{
+    background:var(--verde2); color:#fff; border:none; padding:.65rem 1.3rem;
+    border-radius:10px; font-size:.93rem; font-weight:600; cursor:pointer;
+    transition:background .2s, transform .1s;
+  }
+  .btn:hover{background:var(--verde);}
+  .btn:active{transform:scale(.97);}
+  .btn.verde{background:var(--verde3);} .btn.verde:hover{background:var(--verde2);}
+  .btn.gris{background:var(--gris);} .btn.gris:hover{background:#475569;}
+  .btn.rojo{background:var(--rojo);} .btn.rojo:hover{background:#b91c1c;}
+  .oculto{display:none !important;}
+  .alumno-box{
+    background:linear-gradient(135deg,#ecfdf5,#d1fae5);
+    border:2px solid #86efac; border-radius:14px; padding:.9rem 1.2rem;
+    margin-top:.9rem;
+  }
+  .alumno-box .nombre{font-size:1.2rem; font-weight:700; color:var(--verde);}
+  .alumno-box .proyecto{font-size:.95rem; color:#065f46; margin-top:.15rem;}
+  .alumno-box .empresa{
+    display:inline-block; margin-top:.4rem; background:var(--verde2); color:#fff;
+    padding:.3rem .85rem; border-radius:30px; font-weight:600; font-size:.88rem;
+  }
+  .etapa{
+    display:flex; gap:.9rem; align-items:flex-start;
+    background:#f8fafc; border:1px solid var(--borde); border-radius:14px;
+    padding:.9rem 1.1rem; margin-bottom:.75rem; transition:all .25s;
+  }
+  .etapa.bloqueada{opacity:.75;}
+  .etapa.desbloqueada{
+    background:linear-gradient(135deg,#ecfdf5,#f0fdf4);
+    border-color:#86efac;
+  }
+  .etapa .num{
+    flex:0 0 44px; height:44px; border-radius:10px; display:flex;
+    align-items:center; justify-content:center; font-weight:800; font-size:1.1rem;
+    background:#e2e8f0; color:var(--gris);
+  }
+  .etapa.desbloqueada .num{background:var(--verde3); color:#fff;}
+  .etapa .cuerpo{flex:1;}
+  .etapa .titulo{font-weight:700; font-size:1rem; color:var(--texto);}
+  .etapa .peso{
+    font-size:.75rem; font-weight:700; background:#dbeafe; color:#1e40af;
+    padding:.12rem .55rem; border-radius:20px; margin-left:.35rem;
+  }
+  .etapa .peso.req{background:#fef3c7; color:#92400e;}
+  .etapa .peso.final{background:#dcfce7; color:#166534;}
+  .etapa .estado{font-size:.8rem; margin-top:.2rem;}
+  .estado.ok{color:var(--verde); font-weight:600;}
+  .estado.lock{color:var(--gris);}
+  .etapa .detalle{
+    margin-top:.6rem; padding-top:.6rem; border-top:1px dashed var(--borde);
+    font-size:.9rem; color:#334155;
+  }
+
+  /* ===== GUÍA INTEGRADA ===== */
+  .guia{
+    background:#eff6ff; border-left:4px solid #2563eb;
+    padding:.75rem 1rem; border-radius:8px; margin-top:.7rem;
+    font-size:.88rem; color:#1e3a8a;
+  }
+  .guia strong{color:#1e40af;}
+  .guia ul,.guia ol{margin:.35rem 0 .35rem 1.05rem; padding:0;}
+  .guia li{margin-bottom:.25rem;}
+  .guia .pregunta{
+    background:#fff; border-left:3px solid #e67e22;
+    padding:.5rem .75rem; border-radius:6px; margin-top:.5rem;
+    font-size:.85rem; color:#7c2d12;
+  }
+  .guia .pregunta strong{color:#9a3412;}
+  .guia .tip{
+    background:#fffbea; border-left:3px solid #d97706;
+    padding:.5rem .75rem; border-radius:6px; margin-top:.5rem;
+    font-size:.85rem; color:#78350f;
+  }
+  .guia .tip strong{color:#92400e;}
+
+  /* ===== NUEVO: ENTREGABLES DETALLADOS ===== */
+  .entregables-box{
+    background:#f0fdf4; border:2px solid #86efac;
+    border-radius:10px; padding:.7rem .9rem; margin-top:.6rem;
+  }
+  .entregables-box .entregables-titulo{
+    font-weight:800; color:#065f46; font-size:.9rem;
+    margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem;
+  }
+  .entregables-grid{
+    display:grid; grid-template-columns:1fr; gap:.5rem;
+  }
+  .entregables-grid.con-2{grid-template-columns:1fr 1fr;}
+  @media(max-width:700px){.entregables-grid.con-2{grid-template-columns:1fr;}}
+
+  .entrega-item{
+    background:#fff; border-radius:8px; padding:.55rem .75rem;
+    border-left:3px solid #10b981;
+  }
+  .entrega-item.cuaderno{border-left-color:#f59e0b;}
+  .entrega-item.computadora{border-left-color:#3b82f6;}
+  .entrega-item.presencial{border-left-color:#8b5cf6;}
+  .entrega-item .entrega-label{
+    font-weight:700; font-size:.82rem; margin-bottom:.2rem;
+    display:flex; align-items:center; gap:.35rem;
+  }
+  .entrega-item.cuaderno .entrega-label{color:#92400e;}
+  .entrega-item.computadora .entrega-label{color:#1e40af;}
+  .entrega-item.presencial .entrega-label{color:#6d28d9;}
+  .entrega-item ul{
+    margin:.2rem 0 0 1rem; padding:0;
+    font-size:.8rem; color:#334155;
+  }
+  .entrega-item li{margin-bottom:.15rem;}
+
+  /* ===== OPCIONES A Y B (ETAPA 10) ===== */
+  .opciones-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.8rem;
+  }
+  @media(max-width:700px){.opciones-grid{grid-template-columns:1fr;}}
+
+  .opcion-card{
+    background:#fff; border:2px solid var(--borde);
+    border-radius:12px; padding:1rem;
+    transition:all .2s;
+  }
+  .opcion-card.opcion-a{border-color:#2563eb;}
+  .opcion-card.opcion-b{border-color:#8b5cf6;}
+  .opcion-card .opcion-titulo{
+    display:flex; align-items:center; gap:.5rem;
+    font-weight:800; font-size:1rem; margin-bottom:.5rem;
+  }
+  .opcion-card.opcion-a .opcion-titulo{color:#1e40af;}
+  .opcion-card.opcion-b .opcion-titulo{color:#6d28d9;}
+  .opcion-card .opcion-titulo .letra{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    font-size:1rem; font-weight:800; color:#fff;
+  }
+  .opcion-card.opcion-a .letra{background:#2563eb;}
+  .opcion-card.opcion-b .letra{background:#8b5cf6;}
+  .opcion-card .opcion-desc{
+    font-size:.85rem; color:#334155; margin-bottom:.6rem;
+    font-style:italic;
+  }
+  .opcion-card .opcion-sub{
+    font-weight:700; font-size:.82rem; color:#065f46;
+    margin-top:.6rem; margin-bottom:.3rem;
+    text-transform:uppercase; letter-spacing:.3px;
+  }
+  .opcion-card ul{
+    margin:.3rem 0 .3rem 1.05rem; padding:0;
+    font-size:.82rem; color:#334155;
+  }
+  .opcion-card li{margin-bottom:.2rem;}
+
+  /* ===== SELECTOR DE OPCIÓN ===== */
+  .selector-opcion{
+    background:#f0fdf4; border:2px solid #86efac;
+    border-radius:12px; padding:1rem; margin-top:.8rem;
+  }
+  .selector-opcion label{
+    font-weight:700; color:#065f46; font-size:.9rem;
+    margin-bottom:.5rem;
+  }
+  .selector-opcion .radios{
+    display:flex; gap:1rem; flex-wrap:wrap;
+  }
+  .selector-opcion .radio-opt{
+    display:flex; align-items:center; gap:.5rem;
+    padding:.6rem 1rem; background:#fff;
+    border:2px solid var(--borde); border-radius:8px;
+    cursor:pointer; transition:all .2s;
+    font-weight:600; font-size:.88rem; color:#334155;
+  }
+  .selector-opcion .radio-opt:hover{
+    border-color:var(--verde3); background:#ecfdf5;
+  }
+  .selector-opcion .radio-opt input[type=radio]{
+    accent-color:var(--verde2); width:18px; height:18px;
+  }
+  .selector-opcion .radio-opt.selected{
+    border-color:var(--verde3); background:#dcfce7;
+    color:#065f46;
+  }
+
+  .opcion-elegida{
+    background:#dbeafe; border-left:4px solid #2563eb;
+    padding:.6rem .85rem; border-radius:6px;
+    font-size:.85rem; color:#1e3a8a; margin-top:.6rem;
+    font-weight:600;
+  }
+
+  /* ===== ADVERTENCIA N/P ===== */
+  .advertencia-np{
+    background:#fef2f2; border:2px solid #fca5a5;
+    border-radius:10px; padding:.8rem 1rem;
+    margin-top:.8rem; font-size:.88rem; color:#7f1d1d;
+  }
+  .advertencia-np strong{color:#991b1b;}
+
+  .input-codigo{
+    display:flex; gap:.5rem; margin-top:.55rem; flex-wrap:wrap;
+  }
+  .input-codigo input{flex:1; min-width:150px; text-transform:uppercase; letter-spacing:2px; font-weight:700;}
+  .input-codigo button{white-space:nowrap;}
+  .msg-codigo{font-size:.82rem; font-weight:600; margin-top:.3rem;}
+  .msg-codigo.ok{color:var(--verde);} .msg-codigo.err{color:var(--rojo);}
+  .regla-oro{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);
+    border:2px solid #93c5fd; border-radius:14px;
+    padding:1rem 1.3rem; margin:.8rem 0; font-size:.95rem; color:#1e3a8a;
+  }
+  .regla-oro b{color:#1e40af;}
+  .asistencia{
+    background:linear-gradient(135deg,#fef2f2,#fee2e2);
+    border:2px solid #fca5a5; border-radius:14px;
+    padding:1rem 1.3rem; margin:.8rem 0; font-size:.93rem; color:#7f1d1d;
+  }
+  .asistencia b{color:#991b1b;}
+  .asistencia .chip{
+    display:inline-block; background:var(--rojo); color:#fff; font-weight:700;
+    padding:.15rem .65rem; border-radius:20px; font-size:.78rem; margin-right:.3rem;
+  }
+  table.rubrica{width:100%; border-collapse:collapse; font-size:.86rem; margin-top:.5rem;}
+  table.rubrica th{background:#d1fae5; color:#065f46; padding:.55rem .45rem; text-align:left; border:1px solid #a7f3d0; font-size:.8rem;}
+  table.rubrica td{padding:.5rem .45rem; border:1px solid var(--borde); vertical-align:top;}
+  table.rubrica tr:nth-child(even) td{background:#f8fafc;}
+  table.rubrica td.pts{font-weight:700; color:var(--verde); text-align:center; white-space:nowrap;}
+  table.rubrica td.req{text-align:center; color:var(--ambar); font-weight:700;}
+  table.rubrica td.si{text-align:center; color:var(--verde3); font-weight:700;}
+  table.rubrica tr.total td{background:#d1fae5 !important; font-weight:800; color:#065f46; border-top:2px solid #1d6f42;}
+  .progreso-wrap{background:#e2e8f0; border-radius:30px; height:13px; overflow:hidden; margin:.55rem 0 .15rem;}
+  .progreso-bar{height:100%; width:0%; background:linear-gradient(90deg,#10b981,#217346); transition:width .5s;}
+  .progreso-txt{font-size:.8rem; color:var(--gris); font-weight:600;}
+  .footer{text-align:center; padding:1.4rem 1rem; color:var(--gris); font-size:.8rem;}
+
+  /* ============ ACUSE IMPRIMIBLE ============ */
+  .acuse-wrap{
+    background:#fff; border-radius:16px; padding:1.4rem 1.6rem;
+    box-shadow:0 4px 16px rgba(15,23,42,.06); margin-bottom:1.3rem;
+    border-top:4px solid var(--primary);
+  }
+  .acuse-encabezado{
+    text-align:center; border-bottom:3px solid var(--primary);
+    padding-bottom:.7rem; margin-bottom:.8rem; position:relative;
+  }
+  .acuse-encabezado .inst{
+    font-size:.7rem; font-weight:600; color:var(--secondary);
+    text-transform:uppercase; letter-spacing:1.1px;
+  }
+  .acuse-encabezado h2{
+    font-size:1.1rem; color:var(--primary); margin:.3rem 0 .15rem;
+    text-transform:uppercase; letter-spacing:.5px; border:none; padding:0;
+  }
+  .acuse-encabezado .sub{font-size:.82rem; color:var(--texto); font-weight:500; margin:.08rem 0;}
+  .acuse-encabezado .datos{font-size:.75rem; color:#555; margin:.1rem 0;}
+  .folio{position:absolute; top:0; right:0; font-size:.66rem; color:#888; font-family:monospace;}
+  .acuse-wrap h3{
+    color:var(--primary); font-size:.86rem; border-left:4px solid var(--accent);
+    padding-left:.55rem; margin:.7rem 0 .3rem; text-transform:uppercase;
+    letter-spacing:.4px; border-bottom:none;
+  }
+  .acuse-wrap p{margin:.25rem 0; text-align:justify; font-size:.8rem;}
+  .acuse-wrap ul,.acuse-wrap ol{margin:.25rem 0; padding-left:1.05rem;}
+  .acuse-wrap li{font-size:.79rem; margin-bottom:.18rem; text-align:justify;}
+  .aviso-importante{
+    background:#fdf2e9; border:2px solid var(--accent); border-radius:5px;
+    padding:.5rem .85rem; margin:.6rem 0; font-weight:600; color:#7e5109;
+    text-align:center; font-size:.82rem;
+  }
+  .aviso-importante span{display:block; font-size:.76rem; color:var(--rojo); margin-top:.15rem;}
+  .tabla-condiciones{width:100%; border-collapse:collapse; margin:.45rem 0; font-size:.78rem;}
+  .tabla-condiciones th{background:var(--primary); color:#fff; padding:.35rem .45rem; text-align:left; font-size:.75rem;}
+  .tabla-condiciones td{border:1px solid #dee2e6; padding:.35rem .45rem; vertical-align:top;}
+  .tabla-condiciones tr:nth-child(even){background:#f8f9fa;}
+  .nivel-ok{color:var(--verde3); font-weight:700;}
+  .nivel-alerta{color:var(--accent); font-weight:700;}
+  .nivel-critico{color:var(--rojo); font-weight:700;}
+  .firma-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; margin-top:.9rem;
+  }
+  .firma-campo{text-align:center; position:relative;}
+  .nombre-impreso{
+    font-size:.8rem; font-weight:600; color:var(--primary);
+    text-transform:uppercase; min-height:16px; margin-bottom:-4px;
+  }
+  .espacio-firma-real{
+    height:50px; display:flex; align-items:center; justify-content:center;
+  }
+  #canvasFirmaClon{margin:0 auto;}
+  .firma-linea{
+    border-top:1.5px solid var(--texto); padding-top:.3rem;
+    font-size:.76rem; font-weight:600; width:100%;
+  }
+  .firma-linea small{display:block; font-weight:400; color:#666; font-size:.68rem;}
+  .firma-digital{margin-top:.6rem; text-align:center;}
+  .firma-digital h4{color:var(--primary); font-size:.85rem; margin-bottom:.3rem;}
+  .firma-digital p{font-size:.72rem; color:#666; margin-bottom:.3rem;}
+  .canvas-firma-wrapper{
+    display:inline-block; border:2px dashed #bdc3c7; border-radius:5px;
+    background:#fcfcfc; padding:3px; position:relative;
+  }
+  #canvasFirma{
+    display:block; border-radius:4px; background:#fff; cursor:crosshair;
+    touch-action:none; -webkit-user-select:none; user-select:none;
+    width:100%; max-width:400px; height:100px;
+  }
+  .canvas-firma-wrapper .pista{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    color:#ccc; font-size:.8rem; font-style:italic; pointer-events:none;
+  }
+  .canvas-firma-wrapper.firmado .pista{display:none;}
+  .botones-firma{
+    margin-top:.6rem; display:flex; gap:.45rem; justify-content:center; flex-wrap:wrap;
+  }
+  .btn-firma{
+    background:#fff; border:2px solid var(--secondary); color:var(--secondary);
+    padding:.5rem .9rem; border-radius:5px; font-size:.8rem; font-weight:600;
+    cursor:pointer; transition:all .2s; font-family:inherit;
+  }
+  .btn-firma:hover{background:var(--secondary); color:#fff;}
+  .btn-firma.limpiar{border-color:var(--rojo); color:var(--rojo);}
+  .btn-firma.limpiar:hover{background:var(--rojo); color:#fff;}
+  .btn-firma.guardar{border-color:var(--verde3); color:var(--verde3);}
+  .btn-firma.guardar:hover{background:var(--verde3); color:#fff;}
+  .aviso-nombre{
+    background:#fdecea; border:1px solid var(--rojo); color:var(--rojo);
+    padding:.45rem .85rem; border-radius:5px; font-size:.76rem; font-weight:600;
+    margin:.55rem auto; max-width:400px; display:none;
+  }
+  .aviso-nombre.visible{display:block;}
+  .campo-dato.error input{border-color:var(--rojo); color:var(--rojo);}
+  .campo-dato .mensaje-error{
+    font-size:.66rem; color:var(--rojo); font-weight:600; margin-top:.12rem; display:none;
+  }
+  .campo-dato.error .mensaje-error{display:block;}
+  .acuse-alumno-datos{
+    display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin:.7rem 0;
+  }
+  .campo-dato label{
+    font-weight:600; color:var(--primary); font-size:.74rem;
+    display:block; margin-bottom:.12rem;
+  }
+  .campo-dato input[type=text],.campo-dato input[type=date]{
+    width:100%; border:none; border-bottom:1px solid #999; border-radius:0;
+    background:transparent; padding:.22rem 0; font-size:.83rem;
+  }
+  .campo-dato input[type=text]:focus,.campo-dato input[type=date]:focus{
+    outline:none; border-bottom-color:var(--secondary);
+    box-shadow:none; background:transparent;
+  }
+  .selector-grupo{display:flex; gap:.7rem; align-items:center; padding:.1rem 0;}
+  .selector-grupo label{
+    display:flex; align-items:center; gap:.3rem; font-weight:600;
+    color:var(--primary); font-size:.8rem; cursor:pointer;
+    border:2px solid #dee2e6; padding:.25rem .65rem; border-radius:5px;
+    margin:0;
+  }
+  .selector-grupo label:hover{border-color:var(--secondary); background:#eaf2f8;}
+  .selector-grupo input[type=radio]{accent-color:var(--primary); width:13px; height:13px; cursor:pointer;}
+  .selector-grupo label:has(input:checked){
+    border-color:var(--primary); background:#eaf2f8;
+    box-shadow:0 0 0 2px rgba(29,111,66,.15);
+  }
+  .ayuda{font-size:.66rem; color:#888; font-style:italic; margin-top:.08rem;}
+
+  @media(max-width:700px){
+    header.hero h1{font-size:1.35rem;}
+    .etapa .num{flex-basis:36px; height:36px; font-size:.95rem;}
+    .card,.acuse-wrap{padding:1rem;}
+    .firma-grid,.acuse-alumno-datos{grid-template-columns:1fr; gap:.8rem;}
+  }
+
+  /* ============ IMPRESIÓN ============ */
+  @media print{
+    body{background:#fff; padding:0; font-size:9.5pt; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .no-print{display:none !important;}
+    .acuse-wrap{display:block !important;}
+    .acuse-wrap{
+      box-shadow:none; border-radius:0; padding:0; margin:0; border:none;
+      page-break-inside:avoid; break-inside:avoid;
+    }
+    .acuse-encabezado h2{font-size:1rem;}
+    .acuse-wrap h3{font-size:.82rem; margin:.5rem 0 .2rem;}
+    .acuse-wrap p,.acuse-wrap li{font-size:.74rem;}
+    .tabla-condiciones{font-size:.68rem;}
+    .tabla-condiciones th,.tabla-condiciones td{padding:.25rem .35rem;}
+    .firma-grid{margin-top:.6rem; gap:1.2rem;}
+    .firma-digital h4,.firma-digital p,.botones-firma,.aviso-nombre,
+    .canvas-firma-wrapper .pista,.ayuda{display:none !important;}
+    .canvas-firma-wrapper{border:none !important; background:transparent !important; padding:0 !important;}
+    #canvasFirma{height:80px;}
+    #canvasFirmaClon{display:block !important;}
+    .folio{position:static; text-align:right; font-size:.62rem;}
+    @page{size:letter; margin:9mm;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero no-print">
+  <h1>📓 Proyecto Final: Cuaderno de Trabajo · TIC's I</h1>
+  <p><strong>TIC's I</strong> · Tercer Semestre · Modalidad Cuaderno</p>
+  <p>Guía interactiva del alumno · Ciclo Escolar 2026-2027</p>
+  <div class="encuadre">
+    <b>COLEGIO DE BACHILLERES DEL ESTADO DE MÉXICO</b><br>
+    Plantel 03 Chimalhuacán<br>
+    <b>Docente:</b> LIA José Huidobro Espejel &nbsp;|&nbsp;
+    <b>Grupo:</b> 302 &nbsp;|&nbsp;
+    <b>Ciclo:</b> 2026-B
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== 1. IDENTIFICACIÓN ========== -->
+  <section class="card no-print">
+    <h2>1. Identifícate</h2>
+    <p style="margin-top:0;color:#475569;font-size:.93rem;">
+      Selecciona tu nombre de la lista. La página recordará tu progreso y
+      te mostrará el estado de cada etapa. <strong>Todo el trabajo se realiza en tu cuaderno físico.</strong>
+    </p>
+
+    <label for="selGrupo">Grupo</label>
+    <select id="selGrupo" onchange="cargarAlumnos()">
+      <option value="">— Selecciona tu grupo —</option>
+      <option value="302">Grupo 302</option>
+    </select>
+
+    <label for="selAlumno">Nombre del alumno</label>
+    <select id="selAlumno" onchange="mostrarAlumno()" disabled>
+      <option value="">— Primero selecciona tu grupo —</option>
+    </select>
+
+    <div id="panelAlumno" class="alumno-box oculto">
+      <div class="nombre" id="alumnoNombre"></div>
+      <div class="proyecto" id="alumnoGrupo"></div>
+      <div class="empresa" style="background:var(--verde2);">Proyecto: Cuaderno de Trabajo TIC's I (Word + Excel)</div>
+    </div>
+  </section>
+
+  <!-- ========== 2. REGLAS ========== -->
+  <section class="card rojo no-print">
+    <h2>2. Reglas de Oro del Proyecto</h2>
+    <div class="regla-oro">
+      <p style="margin:0 0 .45rem;">
+        <b>🔑 Avance Secuencial:</b> No puedes abrir la Etapa 2 si la Etapa 1 no está completa. El avance es 1 → 2 → 3 → … → 10.
+      </p>
+      <p style="margin:0 0 .45rem;">
+        <b>⭐ Etapa 10 (Producto Final):</b> Vale el 50% del proyecto (1.0 punto). Es la única que <b>convierte las etapas 1–9 en calificación</b>.
+      </p>
+      <p style="margin:0;">
+        <b>⚠️ Sin la Etapa 10 aprobada:</b> El proyecto completo se registra como <b>N/P (No Presentado)</b>, aunque hayas completado las etapas 1 al 9.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 3. ASISTENCIA ========== -->
+  <section class="card rojo no-print">
+    <h2>3. Asistencia y Disciplina</h2>
+    <div class="asistencia">
+      <p style="margin:0 0 .45rem;">
+        <span class="chip">100% ASISTENCIA</span>
+        <b>La asistencia es obligatoria al 100%.</b> No presentarte el día y hora de la revisión de una etapa es causa directa de <b>N/P</b>.
+      </p>
+      <p style="margin:0 0 .45rem;">
+        <b>Disciplina:</b> El proyecto se revisa en fechas programadas. Llegar tarde o interrumpir la revisión se registra como falta.
+      </p>
+      <p style="margin:0;">
+        <b>Honestidad:</b> El trabajo es individual y auténtico. Copiar de internet, de la IA o de un compañero anula la etapa.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 4. RÚBRICA ========== -->
+  <section class="card verde no-print">
+    <h2>4. Rúbrica (Valor total: hasta 2.0 puntos)</h2>
+    <p style="margin-top:0;font-size:.9rem;color:#475569;">
+      El proyecto otorga <strong>hasta 2.0 puntos adicionales</strong> al promedio final.
+      Las Etapas 1–9 (50%) <strong>solo suman si la Etapa 10 se aprueba</strong>.
+    </p>
+    <table class="rubrica">
+      <thead>
+        <tr>
+          <th style="width:7%;">Etapa</th>
+          <th>Actividad</th>
+          <th style="width:11%;">Valor</th>
+          <th style="width:13%;">¿Requisito?</th>
+          <th style="width:12%;">¿Suma?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Identidad y Presentación Digital</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>2</td><td>Glosario Word + Excel</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>3</td><td>Explorando la Ventana de Excel</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>4</td><td>Diseño de Hoja de Cálculo</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>5</td><td>Fórmulas y Jerarquía de Operadores</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>6</td><td>Funciones Básicas en Acción</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>7</td><td>Gráficos en Excel</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>8</td><td>Validación y Buscar Objetivos</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr><td>9</td><td>Tablas Dinámicas y Macros</td><td class="pts">0.11</td><td class="req">Sí (habilita)</td><td class="si">Solo si E10 ✓</td></tr>
+        <tr class="total"><td colspan="2">Subtotal Etapas 1–9 (50%)</td><td class="pts">1.00</td><td colspan="2">Solo se acredita si la Etapa 10 se aprueba</td></tr>
+        <tr>
+          <td><b>10</b></td>
+          <td><b>Producto Final + Defensa Oral</b></td>
+          <td class="pts"><b>1.00</b></td>
+          <td class="req"><b>Sí (obligatorio)</b></td>
+          <td class="si"><b>Sí (habilita todo)</b></td>
+        </tr>
+        <tr class="total"><td colspan="2">TOTAL DEL PROYECTO</td><td class="pts">2.00</td><td colspan="2">Máximo de puntos adicionales</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 5. ETAPAS ========== -->
+  <section class="card no-print">
+    <h2>5. Tus Etapas (Trabajo en Cuaderno)</h2>
+    <p style="margin-top:0;font-size:.9rem;color:#475569;">
+      Cada etapa se realiza <strong>en tu cuaderno físico</strong>. Cuando el docente la revise y apruebe,
+      te dará el <strong>código secreto</strong> para desbloquearla aquí y ver el detalle de la siguiente.
+    </p>
+    <div class="progreso-wrap"><div class="progreso-bar" id="barraProgreso"></div></div>
+    <div class="progreso-txt" id="txtProgreso">0 de 10 etapas desbloqueadas</div>
+    <div id="listaEtapas" style="margin-top:1rem;"></div>
+  </section>
+
+  <!-- ========== 6. ACUSE DE ENTERADO ========== -->
+  <section class="acuse-wrap" id="acuseSeccion">
+    <div class="acuse-encabezado">
+      <div class="folio" id="folioAcuse">Folio: TIC-2026B-PF-01</div>
+      <div class="inst">Colegio de Bachilleres del Estado de México — COBAEM 03 Chimalhuacán</div>
+      <h2>Acuse de Enterado — Proyecto Final</h2>
+      <div class="sub">TIC's I — Tercer Semestre — Modalidad Cuaderno</div>
+      <div class="datos"><strong>Ciclo Escolar 2026 B</strong> | Grupo: 302</div>
+      <div class="datos">Docente responsable: LIA. José Huidobro Espejel</div>
+    </div>
+
+    <p>
+      El presente acuse informa al alumno sobre las <strong>condiciones del Proyecto Final Integrador</strong>, los <strong>criterios de evaluación</strong> y las <strong>consecuencias académicas</strong>. Se emite considerando que se otorgó el tiempo suficiente, asesoría y materiales de apoyo.
+    </p>
+
+    <div class="aviso-importante">
+      El desconocimiento del presente escrito no exime al alumno de su cumplimiento.
+      <span>Es obligación del alumno leer, firmar de enterado y acatar lo aquí establecido.</span>
+    </div>
+
+    <h3>1. Reglas de Oro</h3>
+    <ul>
+      <li>Las <strong>Etapas 1 al 9 son requisito habilitante</strong>. No otorgan puntos por sí solas.</li>
+      <li>La <strong>Etapa 10 vale el 50%</strong> (1.0 punto) y es la única que <strong>convierte las Etapas 1–9 en calificación</strong>.</li>
+      <li><strong>Sin la Etapa 10 aprobada, el proyecto se registra como N/P (No Presentado)</strong>.</li>
+      <li>Todo el trabajo se realiza en el <strong>cuaderno físico</strong> del alumno.</li>
+    </ul>
+
+    <h3>2. Asistencia, disciplina y honestidad</h3>
+    <ul>
+      <li><strong>Asistencia obligatoria al 100%.</strong> No presentarse el día de revisión = N/P.</li>
+      <li><strong>Disciplina:</strong> Llegar tarde o interrumpir la revisión se registra como falta.</li>
+      <li><strong>Honestidad:</strong> El trabajo es individual. La copia se registra conforme al reglamento.</li>
+    </ul>
+
+    <h3>3. Valor del proyecto</h3>
+    <p>El proyecto otorga <strong>hasta 2.0 puntos adicionales</strong> al promedio: <strong>1.0 punto</strong> por las Etapas 1–9 (50%) y <strong>1.0 punto</strong> por la Etapa 10 (50%).</p>
+
+    <h3>4. Resultados y consecuencias</h3>
+    <table class="tabla-condiciones">
+      <thead>
+        <tr><th style="width:32%;">Situación del alumno</th><th>Acción y consecuencia</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nivel-ok">Cumple asistencia y honestidad; completa Etapas 1–9 <strong>y aprueba la Etapa 10</strong></td>
+          <td>Proyecto <strong>acreditado</strong>. Suma hasta <strong>2.0 puntos</strong>.</td>
+        </tr>
+        <tr>
+          <td class="nivel-alerta">Completa Etapas 1–9 <strong>pero no aprueba la Etapa 10</strong></td>
+          <td>Proyecto <strong>N/P</strong>. Las Etapas 1–9 no suman.</td>
+        </tr>
+        <tr>
+          <td class="nivel-critico">Falta a revisión, no entrega el día indicado <strong>o no presenta la Etapa 10</strong></td>
+          <td>Proyecto <strong>N/P</strong>. Se procede conforme al reglamento.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>5. Firma de enterado</h3>
+    <p>El alumno firma de enterado el presente acuse, manifestando que <strong>conoce y acepta</strong> las condiciones del Proyecto Final, los criterios aplicables, la obligación de asistencia al 100%, la honestidad y el cumplimiento secuencial, así como las consecuencias académicas derivadas de su cumplimiento o incumplimiento.</p>
+
+    <div class="acuse-alumno-datos">
+      <div class="campo-dato" id="campoNombre">
+        <label>Nombre completo del alumno (iniciando por apellidos):</label>
+        <input type="text" id="nombreAlumno" placeholder="Ejemplo: Huidobro Espejel José" autocomplete="off">
+        <div class="ayuda">Formato: Apellido Paterno, Apellido Materno, Nombre(s)</div>
+        <div class="mensaje-error" id="errorNombre">Escribe al menos 2 palabras, solo letras y espacios.</div>
+      </div>
+      <div class="campo-dato">
+        <label>Grupo:</label>
+        <div class="selector-grupo">
+          <label><input type="radio" name="grupoAcuse" value="302"> <span>302</span></label>
+        </div>
+      </div>
+      <div class="campo-dato">
+        <label>Fecha:</label>
+        <input type="date" id="fechaFirma">
+      </div>
+      <div class="campo-dato">
+        <label>Correo electrónico (opcional):</label>
+        <input type="text" id="correoAlumno" placeholder="alumno@ejemplo.com" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="firma-digital">
+      <h4>✍️ Firma digital del alumno</h4>
+      <p>Dibuja tu firma en el recuadro. Al terminar, presiona "Imprimir / Guardar PDF".</p>
+      <div class="canvas-firma-wrapper" id="canvasWrapper">
+        <canvas id="canvasFirma" width="400" height="100"></canvas>
+        <span class="pista">Firma aquí</span>
+      </div>
+    </div>
+
+    <div class="aviso-nombre" id="avisoNombre">
+      ⚠️ Para imprimir, completa el nombre, selecciona el grupo y realiza la firma.
+    </div>
+
+    <div class="botones-firma">
+      <button type="button" class="btn-firma limpiar" id="btnLimpiarFirma">🗑️ Limpiar firma</button>
+      <button type="button" class="btn-firma limpiar" id="btnLimpiarDatos">🧹 Limpiar datos</button>
+      <button type="button" class="btn-firma guardar" id="btnGuardarPDF">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="firma-grid">
+      <div class="firma-campo">
+        <div class="nombre-impreso" id="nombreImpreso"></div>
+        <div class="espacio-firma-real">
+          <canvas id="canvasFirmaClon" width="200" height="50"></canvas>
+        </div>
+        <div class="firma-linea">
+          Firma del Alumno
+          <small>Nombre y firma de enterado</small>
+        </div>
+      </div>
+      <div class="firma-campo">
+        <div class="espacio-firma-real"></div>
+        <div class="firma-linea">
+          LIA. José Huidobro Espejel
+          <small>Docente de TIC's I</small>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:.7rem; font-size:.68rem; color:#777;">
+      COBAEM 03 Chimalhuacán | TIC's I | Ciclo 2026 B<br>
+      Documento oficial — Folio TIC-2026B-PF-01
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer no-print">
+  <p>Guía interactiva del Proyecto Final · Modalidad Cuaderno · TIC's I · COBAEM 03 Chimalhuacán</p>
+  <p>Docente: LIA José Huidobro Espejel · Ciclo 2026-2027</p>
+</footer>
+
+<script>
+/* ============================================================
+   1. LISTA DE ALUMNOS — GRUPO 302
+   ============================================================ */
+const ALUMNOS = {
+  "302": [
+    "AVELINO RIOS DULCE CAMILA",
+    "BONILLA COLIN MARIA FERNANDA",
+    "CASTRO BARRERA URIEL ALEXANDER",
+    "CHAVEZ GIL JOSHEP ALEJANDRO",
+    "CORRALTITLAN HERNANDEZ ALAN YAEL",
+    "CRUZ MARQUEZ SANTIAGO",
+    "CRUZ VILLA SARAI NAOMI",
+    "DE LA CRUZ LOPEZ AXEL EMILIANO",
+    "FUENTES MUÑOZ XIMENA ALEJANDRA",
+    "GARCIA CASTILLO GAEL ALEJANDRO",
+    "GONZALEZ MARTINEZ SARAI LIZBETH",
+    "HERNANDEZ CRUZ OSCAR",
+    "HERRERA SORIANO INGRID VIRGINIA",
+    "JIMENEZ REYNOSO PAOLA",
+    "LICONA HERNANDEZ NATALI VANESSA",
+    "LINARES CRUZ DEIVID YAEL",
+    "LOPEZ HERNANDEZ DAFNE LETICIA",
+    "LUIS GARCIA MARKUS ALEXANDER",
+    "MARTINEZ MARTINEZ ALAN YAIR",
+    "MENDOZA OSORNIO JADE JOSHELIN",
+    "MERINO AVILA XIMENA",
+    "MONRROY PEREZ NAHIQUETZALLI KRISTEL",
+    "ORTEGA MONROY RAUL FERNANDO",
+    "PARACHE MARTINEZ HALYLY GUADALUPE",
+    "RINCON APARICIO ALONDRA CITLALI",
+    "ROJAS CASTILLO DILAN JOSHUA",
+    "SALAZAR ALABES SUGELI",
+    "SAN AGUSTIN TORRES ANGELO URIEL",
+    "SANTILLAN MONTES DE OCA LUIS ARMANDO",
+    "SANTOYO CARREOLA ALISSON RENATA",
+    "SOSA RIVERA ANGEL ALEXANDER",
+    "SOTO VEGA NATALIA PAOLA",
+    "TAPIA ARREDONDO SAID INAY",
+    "VALENCIA CORDERO YASMIN YAMILETH",
+    "VAZQUEZ LOPEZ GOHANN EDUARDO"
+  ]
+};
+
+/* ============================================================
+   2. ETAPAS CON GUÍA + ENTREGABLES INTEGRADOS
+   ============================================================ */
+const ETAPAS = [
+  {n:1, titulo:"Identidad y Presentación Digital", valor:"0.11",
+   guia:{
+     intro:"Esta etapa es la <strong>puerta de entrada</strong> al proyecto. Aquí demuestras que tu cuaderno está listo para trabajar y que conoces las reglas del juego.",
+     pasos:[
+       "<strong>Forra tu cuaderno</strong> con una portada <u>dibujada a mano</u> (no impresa) que represente los propósitos del parcial: análisis de datos, organización, cálculo y gráficos.",
+       "Escribe un <strong>índice</strong> con las 10 etapas del proyecto. Debe incluir el número de página de cada una.",
+       "Redacta tu <strong>Reglamento del Analista de Datos</strong> con 5 compromisos éticos. Cada compromiso debe estar <u>firmado por ti</u>.",
+       "<strong>Folia</strong> (numera) todas las hojas de tu cuaderno en el ángulo superior derecho."
+     ],
+     preguntas:[
+       "¿Qué compromisos éticos debe tener un analista de datos?",
+       "¿Por qué es importante foliar un cuaderno?",
+       "¿Qué representa tu portada?"
+     ],
+     tip:"<strong>Tip:</strong> La portada no debe ser una impresión. Debe ser un dibujo original que muestre tu comprensión del tema. Si no sabes qué dibujar, piensa en cómo Excel te ayuda a organizar tu vida diaria.",
+     entregables:{
+       cuaderno:[
+         "Cuaderno forrado con portada dibujada a mano",
+         "Índice con las 10 etapas y sus páginas",
+         "Reglamento del Analista de Datos (5 compromisos firmados)",
+         "Cuaderno foliado (numerado)"
+       ]
+     },
+     evalua:"Portada creativa y a mano, índice completo, reglamento con 5 compromisos firmados, foliado correcto."
+   }},
+
+  {n:2, titulo:"Glosario Word + Excel", valor:"0.11",
+   guia:{
+     intro:"Un <strong>analista de datos</strong> debe dominar el vocabulario técnico. Este glosario es tu diccionario personal de Word y Excel.",
+     pasos:[
+       "Reúne <strong>mínimo 25 términos</strong> (15 de Excel y 10 de Word como mínimo).",
+       "Ordénalos <strong>alfabéticamente</strong>.",
+       "Para cada término escribe: (1) <strong>definición con tus propias palabras</strong> (no copies de internet), (2) <strong>ejemplo cotidiano</strong>, (3) <strong>dibujo a mano</strong>.",
+       "Investiga en tu compendio (págs. 71–118) o en fuentes confiables."
+     ],
+     preguntas:[
+       "¿Qué diferencia hay entre una fórmula y una función?",
+       "¿En qué se parece una celda de Excel a una casilla de una quiniela?",
+       "¿Cómo explicarías 'libro de trabajo' a alguien que nunca ha usado Excel?"
+     ],
+     tip:"<strong>Tip:</strong> No copies definiciones de internet. Si una definición no la puedes explicar con tus propias palabras, es porque aún no la entiendes.",
+     entregables:{
+       cuaderno:[
+         "25 términos en orden alfabético",
+         "Cada término con: definición propia + ejemplo cotidiano + dibujo a mano"
+       ]
+     },
+     evalua:"25 términos completos, orden alfabético, definición propia (no copiada), ejemplo cotidiano, dibujo a mano."
+   }},
+
+  {n:3, titulo:"Explorando la Ventana de Excel", valor:"0.11",
+   guia:{
+     intro:"Antes de usar Excel, debes <strong>conocer su entorno</strong>. Esta etapa es como aprender a ubicar los muebles de tu cuarto antes de moverte en la oscuridad.",
+     pasos:[
+       "Abre Excel en la computadora (o busca una imagen de referencia).",
+       "<strong>Dibuja a mano</strong> la ventana de Excel con sus elementos principales.",
+       "Señala con flechas y etiquetas <strong>estos 6 elementos</strong>: Libro de trabajo, Hoja de cálculo, Celda, Rango, Barra de fórmulas, Cuadro de nombres.",
+       "Para cada elemento escribe <strong>mínimo 1 línea</strong> explicando para qué sirve.",
+       "Investiga <strong>3 usos reales</strong> de Excel en tu casa o en la escuela."
+     ],
+     preguntas:[
+       "¿Qué diferencia hay entre libro de trabajo y hoja de cálculo?",
+       "¿Cómo se identifica una celda?",
+       "¿Qué información muestra el cuadro de nombres?"
+     ],
+     tip:"<strong>Tip:</strong> No necesitas que tu dibujo sea perfecto. Lo importante es que se distingan los 6 elementos y que las explicaciones sean claras y con tus propias palabras.",
+     entregables:{
+       cuaderno:[
+         "Dibujo a mano de la ventana de Excel",
+         "6 elementos señalados con flechas y etiquetas",
+         "Explicación de mínimo 1 línea por elemento",
+         "3 usos de Excel investigados en casa o escuela"
+       ]
+     },
+     evalua:"Dibujo claro, 6 elementos correctamente señalados, explicación de cada uno, 3 usos contextualizados."
+   }},
+
+  {n:4, titulo:"Diseño de Hoja de Cálculo", valor:"0.11",
+   guia:{
+     intro:"Antes de empezar a capturar datos, un buen analista <strong>planea</strong>. Esta etapa es tu plan de trabajo para una hoja de cálculo.",
+     pasos:[
+       "Elige un <strong>tema</strong> para tu hoja de cálculo (ej: calificaciones, ventas, gastos, inventario).",
+       "Escribe la <strong>planeación</strong>: ¿qué datos vas a capturar? ¿qué cálculos necesitas? ¿qué formato quieres?",
+       "Dibuja una <strong>tabla de ejemplo</strong> con mínimo 5 columnas y 10 filas, incluyendo encabezados.",
+       "Explica cómo se trabaja con: celdas, columnas, filas, bloques de celdas, ordenar datos y formato de celdas.",
+       "Documenta la <strong>revisión previa</strong> a imprimir: vista previa, márgenes, orientación."
+     ],
+     preguntas:[
+       "¿Por qué es importante planear antes de capturar datos?",
+       "¿Qué formato le darías a una tabla de calificaciones?",
+       "¿Qué revisas antes de imprimir una hoja de cálculo?"
+     ],
+     tip:"<strong>Tip:</strong> Un buen diseño de hoja de cálculo hace que los datos se entiendan a simple vista. Piensa en alguien que nunca ha visto tu tabla: ¿podría entenderla solo con verla?",
+     entregables:{
+       cuaderno:[
+         "Planeación de la hoja (objetivo, datos, cálculos, formato)",
+         "Tabla de ejemplo (5 columnas × 10 filas) con encabezados",
+         "Explicación de formato de celdas",
+         "Revisión previa a imprimir documentada"
+       ]
+     },
+     evalua:"Planeación clara, tabla de 5x10 con encabezados, explicación de formato, revisión previa documentada."
+   }},
+
+  {n:5, titulo:"Fórmulas y Jerarquía de Operadores", valor:"0.11",
+   guia:{
+     intro:"Las fórmulas son el <strong>corazón de Excel</strong>. Si no entiendes cómo Excel calcula, no podrás aprovechar su poder. Aquí aprenderás a pensar como Excel.",
+     pasos:[
+       "Resuelve <strong>10 ejercicios de fórmulas</strong> que combinen suma, resta, multiplicación, división y paréntesis.",
+       "Primero <strong>resuélvelos a mano</strong> en tu cuaderno (escribe el paso a paso).",
+       "Luego <strong>compruébalos en Excel</strong> y pega una captura de pantalla en tu cuaderno.",
+       "Explica la <strong>jerarquía de operadores</strong> con un ejemplo de cada nivel: paréntesis, exponentes, multiplicación/división, suma/resta.",
+       "Si un resultado no coincide, revisa el orden de las operaciones."
+     ],
+     preguntas:[
+       "¿Por qué =5+3*2 da un resultado diferente a =(5+3)*2?",
+       "¿Qué operación se resuelve primero: la suma o la multiplicación?",
+       "¿Para qué sirven los paréntesis en una fórmula?"
+     ],
+     tip:"<strong>Tip:</strong> No te saltes el paso de resolver a mano. Si solo copias el resultado de Excel, no entenderás por qué da eso. El objetivo es que aprendas a pensar como Excel calcula.",
+     entregables:{
+       cuaderno:[
+         "10 ejercicios resueltos a mano (paso a paso)",
+         "Explicación de la jerarquía de operadores con ejemplo de cada nivel"
+       ],
+       computadora:[
+         "Captura de pantalla de la comprobación en Excel (impresa y pegada en el cuaderno)"
+       ]
+     },
+     evalua:"10 ejercicios correctos, comprobación en Excel, explicación clara de jerarquía con ejemplos."
+   }},
+
+  {n:6, titulo:"Funciones Básicas en Acción", valor:"0.11",
+   guia:{
+     intro:"Las <strong>funciones</strong> son fórmulas ya hechas que Excel te ofrece para ahorrar tiempo. Aquí aprenderás a usar las 6 más importantes.",
+     pasos:[
+       "Elabora una <strong>tabla de calificaciones</strong> con 10 alumnos y 3 parciales.",
+       "Aplica las <strong>6 funciones</strong>: SUMA (total), PROMEDIO (promedio), MAX (valor mayor), MIN (valor menor), SI (condición lógica), CONCATENAR (unir textos).",
+       "Para cada función escribe <strong>qué hace</strong> y <strong>cómo se usa</strong> (con un ejemplo).",
+       "Pega una <strong>captura de pantalla</strong> de tu tabla con las funciones aplicadas."
+     ],
+     preguntas:[
+       "¿Qué diferencia hay entre =SUMA y =PROMEDIO?",
+       "¿Cuándo usarías =SI en tu vida diaria?",
+       "¿Para qué sirve =CONCATENAR?"
+     ],
+     tip:"<strong>Tip:</strong> Antes de aplicar una función, pregúntate: ¿qué quiero que Excel haga por mí? Luego busca la función que lo hace. No memorices, comprende.",
+     entregables:{
+       cuaderno:[
+         "Tabla de calificaciones de 10 alumnos",
+         "Explicación de cada una de las 6 funciones (SUMA, PROMEDIO, MAX, MIN, SI, CONCATENAR)"
+       ],
+       computadora:[
+         "Captura de pantalla de la tabla con las funciones aplicadas en Excel (impresa y pegada en el cuaderno)"
+       ]
+     },
+     evalua:"Tabla completa, 6 funciones correctamente aplicadas, explicación de cada función, capturas claras."
+   }},
+
+  {n:7, titulo:"Gráficos en Excel", valor:"0.11",
+   guia:{
+     intro:"Un gráfico es la forma más rápida de <strong>contar una historia con datos</strong>. Aquí aprenderás a elegir el gráfico correcto para cada situación.",
+     pasos:[
+       "Usa la tabla de la Etapa 6 (o crea una nueva) para generar <strong>3 gráficos</strong>: columnas, líneas y pastel.",
+       "Cada gráfico debe llevar: <strong>título, etiquetas de ejes y leyenda</strong>.",
+       "Explica en <strong>3 líneas</strong> para qué sirve cada tipo de gráfico y cuándo conviene usarlo.",
+       "Pega una <strong>captura de pantalla</strong> de cada gráfico en tu cuaderno."
+     ],
+     preguntas:[
+       "¿Qué tipo de gráfico usarías para comparar las ventas de 5 productos?",
+       "¿Qué gráfico usarías para mostrar el porcentaje de alumnos aprobados?",
+       "¿Qué gráfico usarías para ver cómo cambia un valor mes a mes?"
+     ],
+     tip:"<strong>Tip:</strong> Elige el gráfico según lo que quieras comunicar: columnas para comparar, líneas para tendencias, pastel para proporciones. Un gráfico sin título, ejes o leyenda no comunica nada.",
+     entregables:{
+       cuaderno:[
+         "Explicación de 3 líneas por cada tipo de gráfico (columnas, líneas, pastel)"
+       ],
+       computadora:[
+         "3 capturas de pantalla de los gráficos (columnas, líneas, pastel) con título, ejes y leyenda (impresas y pegadas en el cuaderno)"
+       ]
+     },
+     evalua:"3 gráficos completos, elementos correctos (título, ejes, leyenda), explicación clara de cada tipo."
+   }},
+
+  {n:8, titulo:"Validación y Buscar Objetivos", valor:"0.11",
+   guia:{
+     intro:"Estas son las primeras <strong>herramientas avanzadas</strong> de Excel. Te permiten controlar lo que se captura y resolver problemas inversos.",
+     pasos:[
+       "<strong>Validación:</strong> configura una celda para que solo acepte ciertos valores (ej: una lista desplegable con Aprobado, Reprobado, Pendiente).",
+       "<strong>Buscar Objetivo:</strong> plantea un problema como '¿cuánto debo sacar en el examen final para obtener 8.0 de promedio?' y usa la herramienta para encontrar la respuesta.",
+       "Explica en <strong>5 líneas</strong> cómo se usan ambas herramientas y para qué sirven en el mundo laboral.",
+       "Pega <strong>capturas de pantalla</strong> de cada una."
+     ],
+     preguntas:[
+       "¿Por qué es útil restringir los datos que se capturan?",
+       "¿Qué tipo de problemas resuelve Buscar Objetivo?",
+       "¿En qué trabajos crees que se usa validación de datos?"
+     ],
+     tip:"<strong>Tip:</strong> La Validación evita errores de captura. Buscar Objetivo es como 'despejar la X' pero en Excel. No busques la respuesta: experimenta con la herramienta hasta entender qué hace.",
+     entregables:{
+       cuaderno:[
+         "Explicación de 5 líneas sobre cómo se usan ambas herramientas y para qué sirven en el mundo laboral"
+       ],
+       computadora:[
+         "Captura de pantalla de la validación configurada (impresa y pegada en el cuaderno)",
+         "Captura de pantalla del ejercicio de Buscar Objetivo (impresa y pegada en el cuaderno)"
+       ]
+     },
+     evalua:"Validación configurada correctamente, buscar objetivo aplicado, explicación de 5 líneas clara."
+   }},
+
+  {n:9, titulo:"Tablas Dinámicas y Macros", valor:"0.11",
+   guia:{
+     intro:"Estas herramientas te convierten en un <strong>usuario avanzado</strong>. Con ellas puedes resumir grandes cantidades de datos y automatizar tareas repetitivas.",
+     pasos:[
+       "<strong>Tabla dinámica:</strong> crea una tabla con al menos 20 registros (ej: ventas, inventario) y genera una tabla dinámica que resuma los datos por categoría.",
+       "<strong>Macro:</strong> graba una macro sencilla que haga una tarea repetitiva (ej: aplicar formato a un rango).",
+       "Pega una <strong>captura de pantalla</strong> de cada elemento.",
+       "Escribe una <strong>explicación de 3 líneas</strong> por elemento: ¿qué hace? ¿para qué sirve? ¿cómo la usaste?"
+     ],
+     preguntas:[
+       "¿Qué ventaja tiene una tabla dinámica sobre una tabla normal?",
+       "¿Qué tareas repetitivas podrías automatizar con una macro?",
+       "¿En qué situación laboral usarías una tabla dinámica?"
+     ],
+     tip:"<strong>Tip:</strong> No intentes grabar una macro complicada. Empieza con algo sencillo como aplicar negritas y bordes. La idea es que entiendas qué es una macro, no que programes.",
+     entregables:{
+       cuaderno:[
+         "Explicación de 3 líneas por elemento (tabla dinámica y macro)"
+       ],
+       computadora:[
+         "Captura de pantalla de la tabla dinámica (20 registros) (impresa y pegada en el cuaderno)",
+         "Captura de pantalla de la macro grabada (impresa y pegada en el cuaderno)"
+       ]
+     },
+     evalua:"Tabla dinámica funcional, macro grabada, capturas claras, explicación de 3 líneas."
+   }},
+
+  {n:10, titulo:"Producto Final + Defensa Oral", valor:"1.00",
+   guia:{
+     intro:"Esta es la <strong>etapa más importante</strong>. Vale el <strong>50% del proyecto</strong> (1.0 punto) y es la única que convierte las etapas 1–9 en calificación. Aquí integrarás TODO lo que aprendiste de Word y Excel en un solo proyecto.",
+     pasos:[
+       "<strong>Elige UNA de las dos opciones</strong> (A o B). Lee con calma la descripción de cada una más abajo y decide cuál se ajusta más a tu estilo.",
+       "<strong>Desarrolla tu proyecto en Excel</strong> (con fórmulas, funciones, gráficos y formato profesional) y en <strong>Word</strong> (con portada, introducción, tabla, gráficos, interpretación y conclusión).",
+       "Elabora tu <strong>bitácora manuscrita</strong> en el cuaderno: pega capturas de pantalla de cada parte de tu proyecto y escribe una explicación de 3 líneas por cada una.",
+       "Prepara tu <strong>defensa oral</strong>: el docente te hará 3 preguntas sobre tu proyecto. Si respondes bien 2 de 3, apruebas. Si fallas las 3, la Etapa 10 es N/P.",
+       "Entrega los <strong>tres entregables</strong>: proyecto en Excel, informe en Word y bitácora manuscrita."
+     ],
+     preguntas:[
+       "¿Qué fórmulas y funciones usaste en tu proyecto y para qué sirven?",
+       "¿Por qué elegiste esos tipos de gráfico y no otros?",
+       "¿Cómo aplicaste el formato profesional en Excel y en Word?",
+       "¿Qué aprendizaje te llevas de este proyecto?",
+       "¿Qué dificultades encontraste y cómo las resolviste?"
+     ],
+     tip:"<strong>Tip:</strong> No dejes todo para el final. La defensa oral es clave: debes poder explicar cada parte de tu proyecto con tus propias palabras. Si no entiendes algo que hiciste, no podrás defenderlo.",
+     entregables:{
+       cuaderno:[
+         "Bitácora manuscrita con mínimo 5 capturas de pantalla impresas y pegadas",
+         "Explicación de 3 líneas por cada captura"
+       ],
+       computadora:[
+         "Opción A: Libro Excel con 3 hojas (Datos, Cálculos, Reporte) + Informe Word con portada, introducción, tabla, 2 gráficos, interpretación y conclusión",
+         "Opción B: Hoja Excel con datos reales + 3 gráficos + tabla dinámica + Informe Word con conclusiones (mínimo 1 cuartilla)"
+       ],
+       presencial:[
+         "Defensa oral ante el docente: 3 preguntas sobre el proyecto",
+         "Si falla las 3 → Etapa 10 = N/P → proyecto completo = N/P"
+       ]
+     },
+     evalua:"Proyecto funcional, bitácora completa con capturas, defensa oral aprobada (mínimo 2 de 3 preguntas correctas), formato profesional en Word y Excel, trabajo original."
+   }}
+];
+
+/* ============================================================
+   3. CÓDIGOS SECRETOS
+   ============================================================ */
+const CODIGOS = {
+  1:"ANALISTA-1", 2:"GLOSARIO-25", 3:"VENTANA-6", 4:"DISEÑO-4",
+  5:"FUNCION-6", 6:"CALIFS-10", 7:"GRAFICO-3", 8:"VALIDAR-2",
+  9:"DINAMICA-2", 10:"PRODUCTO-FINAL"
+};
+
+/* ============================================================
+   4. ESTADO POR ALUMNO
+   ============================================================ */
+const CLAVE_ESTADO = "tics1_cuaderno_proyecto_v4";
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CLAVE_ESTADO) || "{}"); } catch(e){ estado = {}; }
+function guardarEstado(){ try{ localStorage.setItem(CLAVE_ESTADO, JSON.stringify(estado)); }catch(e){} }
+
+let alumnoActual = null;
+
+/* ============================================================
+   5. CARGA DE ALUMNOS
+   ============================================================ */
+function cargarAlumnos(){
+  const g = document.getElementById("selGrupo").value;
+  const sel = document.getElementById("selAlumno");
+  sel.innerHTML = '<option value="">— Selecciona tu nombre —</option>';
+  document.getElementById("panelAlumno").classList.add("oculto");
+  actualizarProgreso();
+  if(!g){ sel.disabled = true; return; }
+  const lista = ALUMNOS[g].slice().sort((a,b)=>a.localeCompare(b));
+  lista.forEach(nombre=>{
+    const op = document.createElement("option");
+    op.value = nombre;
+    op.textContent = nombre;
+    sel.appendChild(op);
+  });
+  sel.disabled = false;
+}
+
+function mostrarAlumno(){
+  const g = document.getElementById("selGrupo").value;
+  const nombre = document.getElementById("selAlumno").value;
+  if(!nombre){
+    document.getElementById("panelAlumno").classList.add("oculto");
+    alumnoActual = null;
+    renderEtapas();
+    return;
+  }
+  alumnoActual = {grupo:g, nombre};
+  document.getElementById("alumnoNombre").textContent = nombre;
+  document.getElementById("alumnoGrupo").textContent = "Grupo: " + g;
+  document.getElementById("panelAlumno").classList.remove("oculto");
+  renderEtapas();
+}
+
+/* ============================================================
+   6. RENDERIZADO DE ETAPAS CON GUÍA + ENTREGABLES
+   ============================================================ */
+function claveEstado(){ return alumnoActual ? (alumnoActual.grupo + "::" + alumnoActual.nombre) : null; }
+function estaDesbloqueada(n){
+  const k = claveEstado();
+  if(!k) return false;
+  return !!(estado[k] && estado[k][n]);
+}
+function getOpcionElegida(){
+  const k = claveEstado();
+  if(!k) return "";
+  return (estado[k] && estado[k].opcionFinal) || "";
+}
+function setOpcionElegida(op){
+  const k = claveEstado();
+  if(!k) return;
+  if(!estado[k]) estado[k] = {};
+  estado[k].opcionFinal = op;
+  guardarEstado();
+}
+
+function renderEntregables(entregables){
+  if(!entregables) return "";
+  const items = [];
+
+  if(entregables.cuaderno){
+    items.push(`
+      <div class="entrega-item cuaderno">
+        <div class="entrega-label">📓 Cuaderno físico</div>
+        <ul>${entregables.cuaderno.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>`);
+  }
+  if(entregables.computadora){
+    items.push(`
+      <div class="entrega-item computadora">
+        <div class="entrega-label">💻 Computadora</div>
+        <ul>${entregables.computadora.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>`);
+  }
+  if(entregables.presencial){
+    items.push(`
+      <div class="entrega-item presencial">
+        <div class="entrega-label">🎤 Presencial</div>
+        <ul>${entregables.presencial.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>`);
+  }
+
+  const totalItems = Object.keys(entregables).length;
+  const claseGrid = totalItems > 1 ? 'entregables-grid con-2' : 'entregables-grid';
+
+  return `
+    <div class="entregables-box">
+      <div class="entregables-titulo">📦 ¿Qué debes entregar en esta etapa?</div>
+      <div class="${claseGrid}">
+        ${items.join('')}
+      </div>
+    </div>`;
+}
+
+function renderEtapas(){
+  const cont = document.getElementById("listaEtapas");
+  cont.innerHTML = "";
+  ETAPAS.forEach(et=>{
+    const desbloqueada = alumnoActual ? estaDesbloqueada(et.n) : false;
+    const div = document.createElement("div");
+    div.className = "etapa " + (desbloqueada ? "desbloqueada" : "bloqueada");
+    div.id = "etapa-" + et.n;
+
+    let detalleHTML = "";
+    if(desbloqueada && et.guia){
+      const pasosHTML = et.guia.pasos.map(p=>"<li>"+p+"</li>").join("");
+      const preguntasHTML = et.guia.preguntas.map(p=>"<li>"+p+"</li>").join("");
+
+      let contenidoExtra = "";
+      if(et.n === 10){
+        const opcionActual = getOpcionElegida();
+        contenidoExtra = `
+          <div class="opciones-grid">
+            <div class="opcion-card opcion-a">
+              <div class="opcion-titulo">
+                <span class="letra">A</span>
+                <span>Sistema de Control</span>
+              </div>
+              <div class="opcion-desc">Controla ventas o inventario de un negocio ficticio o real.</div>
+
+              <div class="opcion-sub">📊 Excel (mínimo 3 hojas)</div>
+              <ul>
+                <li><strong>Hoja "Datos"</strong>: registros (producto, ciudad, vendedor, monto)</li>
+                <li><strong>Hoja "Cálculos"</strong>: fórmulas (SUMA, PROMEDIO, SI) y tabla dinámica</li>
+                <li><strong>Hoja "Reporte"</strong>: 2 gráficos con título, ejes y leyenda</li>
+                <li>Formato profesional: fuente, bordes, relleno, alineación</li>
+              </ul>
+
+              <div class="opcion-sub">📝 Word (informe)</div>
+              <ul>
+                <li>Portada, introducción (5 líneas)</li>
+                <li>Tabla de datos (la misma del Excel)</li>
+                <li>Los 2 gráficos insertados</li>
+                <li>Interpretación de cada gráfico (3 líneas)</li>
+                <li>Conclusión personal (5 líneas)</li>
+              </ul>
+            </div>
+
+            <div class="opcion-card opcion-b">
+              <div class="opcion-titulo">
+                <span class="letra">B</span>
+                <span>Campaña de Análisis de Datos</span>
+              </div>
+              <div class="opcion-desc">Investiga datos reales (encuesta, estadísticas) y analízalos.</div>
+
+              <div class="opcion-sub">📊 Excel (1 hoja + tabla dinámica)</div>
+              <ul>
+                <li>Datos reales (mínimo 20 registros de encuesta o estadística)</li>
+                <li><strong>3 gráficos</strong>: columnas, líneas y pastel (con título, ejes, leyenda)</li>
+                <li><strong>1 tabla dinámica</strong> que resuma los datos</li>
+                <li>Formato profesional</li>
+              </ul>
+
+              <div class="opcion-sub">📝 Word (informe)</div>
+              <ul>
+                <li>Portada, introducción (5 líneas)</li>
+                <li>Tabla de datos (la misma del Excel)</li>
+                <li>Los 3 gráficos insertados</li>
+                <li>Interpretación de cada gráfico (3 líneas)</li>
+                <li><strong>Conclusiones</strong> (mínimo 1 cuartilla)</li>
+                <li>Opcional: 3 acciones propuestas</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="selector-opcion">
+            <label>🎯 Elige tu opción (A o B):</label>
+            <div class="radios">
+              <label class="radio-opt ${opcionActual === 'A' ? 'selected' : ''}">
+                <input type="radio" name="opcionFinal" value="A" ${opcionActual === 'A' ? 'checked' : ''} onchange="seleccionarOpcion('A')">
+                <span>Opción A · Sistema de Control</span>
+              </label>
+              <label class="radio-opt ${opcionActual === 'B' ? 'selected' : ''}">
+                <input type="radio" name="opcionFinal" value="B" ${opcionActual === 'B' ? 'checked' : ''} onchange="seleccionarOpcion('B')">
+                <span>Opción B · Campaña de Análisis</span>
+              </label>
+            </div>
+            ${opcionActual ? `<div class="opcion-elegida">✅ Opción elegida: <strong>Opción ${opcionActual}</strong>.</div>` : ''}
+          </div>
+
+          <div class="advertencia-np">
+            <strong>⚠️ Advertencia importante:</strong> Si no apruebas esta Etapa 10 (proyecto + defensa oral), el proyecto completo se registra como <strong>N/P</strong>, aunque hayas completado las etapas 1–9.
+          </div>`;
+      }
+
+      const entregablesHTML = renderEntregables(et.guia.entregables);
+
+      detalleHTML = `
+        <div class="guia">
+          <p><strong>📖 ¿De qué se trata esta etapa?</strong></p>
+          <p>${et.guia.intro}</p>
+
+          <p style="margin-top:.6rem;"><strong>🎯 ¿Qué debes hacer?</strong></p>
+          <ol style="margin:.35rem 0 .35rem 1.05rem; padding:0;">${pasosHTML}</ol>
+
+          ${contenidoExtra}
+
+          <div class="pregunta">
+            <strong>🤔 Preguntas guía (reflexiona antes de escribir):</strong>
+            <ul>${preguntasHTML}</ul>
+          </div>
+
+          <div class="tip">
+            ${et.guia.tip}
+          </div>
+
+          ${entregablesHTML}
+
+          <div class="eval-box">
+            <strong>✅ ¿Qué se te va a evaluar?</strong> ${et.guia.evalua}
+          </div>
+        </div>`;
+    }
+
+    let controlHTML = "";
+    if(!alumnoActual){
+      controlHTML = "<div class='estado lock'>🔒 Selecciona tu nombre para ver el estado de esta etapa.</div>";
+    } else if(desbloqueada){
+      controlHTML = "<div class='estado ok'>✅ Etapa desbloqueada (cuaderno revisado)</div>";
+    } else {
+      controlHTML = `
+        <div class="estado lock">🔒 Etapa bloqueada. Ingresa el código que te dio el docente al revisar tu cuaderno.</div>
+        <div class="input-codigo">
+          <input type="text" id="cod-${et.n}" placeholder="CÓDIGO SECRETO" maxlength="30">
+          <button class="btn verde" onclick="intentarDesbloquear(${et.n})">Desbloquear</button>
+        </div>
+        <div class="msg-codigo" id="msg-${et.n}"></div>`;
+    }
+
+    const etiquetaValor = et.n === 10
+      ? `<span class="peso final">${et.valor} pts · habilita todo</span>`
+      : `<span class="peso req">${et.valor} pts · requisito</span>`;
+
+    div.innerHTML = `
+      <div class="num">${et.n}</div>
+      <div class="cuerpo">
+        <div class="titulo">${et.titulo}${etiquetaValor}</div>
+        ${controlHTML}
+        ${detalleHTML}
+      </div>`;
+    cont.appendChild(div);
+  });
+  actualizarProgreso();
+}
+
+function seleccionarOpcion(op){
+  setOpcionElegida(op);
+  renderEtapas();
+}
+
+function intentarDesbloquear(n){
+  const inp = document.getElementById("cod-"+n);
+  const msg = document.getElementById("msg-"+n);
+  const val = (inp.value||"").trim().toUpperCase();
+  if(!val){ msg.className="msg-codigo err"; msg.textContent="Escribe el código."; return; }
+  if(val === CODIGOS[n]){
+    const k = claveEstado();
+    if(!estado[k]) estado[k] = {};
+    estado[k][n] = true;
+    guardarEstado();
+    renderEtapas();
+  } else {
+    msg.className="msg-codigo err";
+    msg.textContent="Código incorrecto. Verifica con tu docente.";
+  }
+}
+
+function actualizarProgreso(){
+  const total = ETAPAS.length;
+  let ok = 0;
+  if(alumnoActual){
+    for(let i=1;i<=total;i++) if(estaDesbloqueada(i)) ok++;
+  }
+  const pct = Math.round(ok*100/total);
+  const barra = document.getElementById("barraProgreso");
+  const txt = document.getElementById("txtProgreso");
+  if(barra) barra.style.width = pct + "%";
+  if(txt) txt.textContent = ok + " de " + total + " etapas desbloqueadas (" + pct + "%)";
+}
+
+/* ============================================================
+   7. ACUSE: NOMBRE, FIRMA, IMPRESIÓN
+   ============================================================ */
+const canvas = document.getElementById('canvasFirma');
+const canvasClon = document.getElementById('canvasFirmaClon');
+const ctx = canvas.getContext('2d', { desynchronized: true });
+const ctxClon = canvasClon.getContext('2d');
+const wrapper = document.getElementById('canvasWrapper');
+const nombreInput = document.getElementById('nombreAlumno');
+const nombreImpreso = document.getElementById('nombreImpreso');
+const campoNombre = document.getElementById('campoNombre');
+const fechaInput = document.getElementById('fechaFirma');
+const correoInput = document.getElementById('correoAlumno');
+const avisoNombre = document.getElementById('avisoNombre');
+
+let dibujando = false, haFirmado = false, ultimoPunto = null, puntos = [];
+
+nombreInput.addEventListener('input', (e) => {
+  nombreImpreso.textContent = e.target.value.toUpperCase();
+});
+
+function ajustarCanvas(){
+  const ratio = Math.max(window.devicePixelRatio || 1, 3);
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.round(rect.width * ratio);
+  canvas.height = Math.round(rect.height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#1d6f42'; ctx.fillStyle = '#1d6f42';
+}
+
+function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top,
+           presion: e.pressure && e.pressure > 0 ? e.pressure : 0.5 };
+}
+
+function dibujarPunto(p){
+  if(!ultimoPunto){
+    ctx.beginPath(); ctx.arc(p.x, p.y, 1.2, 0, Math.PI*2); ctx.fill();
+    ultimoPunto = p; return;
+  }
+  const medio = { x:(ultimoPunto.x+p.x)/2, y:(ultimoPunto.y+p.y)/2 };
+  ctx.beginPath(); ctx.moveTo(ultimoPunto.x, ultimoPunto.y);
+  ctx.quadraticCurveTo(ultimoPunto.x, ultimoPunto.y, medio.x, medio.y);
+  ctx.lineWidth = 1.5 + p.presion * 3; ctx.stroke();
+  ultimoPunto = p;
+}
+
+canvas.addEventListener('pointerdown', (e)=>{
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  dibujando = true; ultimoPunto = null; puntos = [];
+  const p = getPos(e); puntos.push(p); dibujarPunto(p);
+  if(!haFirmado){ haFirmado = true; wrapper.classList.add('firmado'); }
+});
+canvas.addEventListener('pointermove', (e)=>{
+  if(!dibujando) return;
+  e.preventDefault();
+  const eventos = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  for(const ev of eventos){
+    const p = getPos(ev);
+    if(ultimoPunto){
+      const dx = p.x-ultimoPunto.x, dy = p.y-ultimoPunto.y;
+      if(Math.hypot(dx,dy) < 0.5) continue;
+    }
+    puntos.push(p); dibujarPunto(p);
+  }
+});
+if('onpointerrawupdate' in canvas){
+  canvas.addEventListener('pointerrawupdate', (e)=>{
+    if(!dibujando) return;
+    const p = getPos(e); puntos.push(p); dibujarPunto(p);
+  });
+}
+function finalizarTrazo(e){
+  if(!dibujando) return;
+  e.preventDefault(); dibujando = false; ultimoPunto = null;
+  if(canvas.releasePointerCapture && e.pointerId !== undefined){
+    try{ canvas.releasePointerCapture(e.pointerId); }catch(_){}
+  }
+}
+canvas.addEventListener('pointerup', finalizarTrazo);
+canvas.addEventListener('pointercancel', finalizarTrazo);
+canvas.addEventListener('pointerleave', finalizarTrazo);
+
+function limpiarFirma(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  haFirmado = false; ultimoPunto = null; puntos = [];
+  wrapper.classList.remove('firmado');
+}
+document.getElementById('btnLimpiarFirma').addEventListener('click', limpiarFirma);
+
+document.getElementById('btnLimpiarDatos').addEventListener('click', ()=>{
+  if(!confirm('¿Deseas limpiar todos los datos (nombre, grupo, fecha, correo y firma)?')) return;
+  nombreInput.value = ''; nombreImpreso.textContent = '';
+  correoInput.value = '';
+  campoNombre.classList.remove('error');
+  document.querySelectorAll('input[name="grupoAcuse"]').forEach(r => r.checked = false);
+  const hoy = new Date();
+  fechaInput.value = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
+  limpiarFirma();
+  avisoNombre.classList.remove('visible');
+  document.title = "Proyecto Final · TIC's I · Cuaderno · COBAEM 03";
+});
+
+document.getElementById('btnGuardarPDF').addEventListener('click', ()=>{
+  const nombreValido = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?:\s+[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)+$/.test(nombreInput.value.trim());
+  const grupoSeleccionado = document.querySelector('input[name="grupoAcuse"]:checked');
+  if(!nombreValido || !grupoSeleccionado || !haFirmado){
+    campoNombre.classList.toggle('error', !nombreValido);
+    avisoNombre.classList.add('visible');
+    avisoNombre.scrollIntoView({ behavior:'smooth', block:'center' });
+    return;
+  }
+  campoNombre.classList.remove('error');
+  avisoNombre.classList.remove('visible');
+
+  canvasClon.width = 200; canvasClon.height = 50;
+  ctxClon.clearRect(0,0,canvasClon.width,canvasClon.height);
+  ctxClon.drawImage(canvas, 0, 0, canvasClon.width, canvasClon.height);
+  canvasClon.style.display = 'block';
+  wrapper.style.display = 'none';
+
+  const nombreLimpio = nombreInput.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_');
+  const tituloOriginal = document.title;
+  document.title = `${nombreLimpio}_${grupoSeleccionado.value}_ACUSE`;
+
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{
+      wrapper.style.display = 'inline-block';
+      canvasClon.style.display = 'none';
+      document.title = tituloOriginal;
+    }, 1000);
+  }, 100);
+});
+
+/* ============================================================
+   8. INICIALIZACIÓN
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", ()=>{
+  renderEtapas();
+
+  const hoy = new Date();
+  fechaInput.value = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
+
+  if(document.readyState === 'complete'){
+    ajustarCanvas();
+  } else {
+    window.addEventListener('load', ajustarCanvas);
+  }
+  window.addEventListener('resize', ajustarCanvas);
+
+  try {
+    const ultimo = JSON.parse(localStorage.getItem("tics1_cuaderno_ultimoAlumno") || "null");
+    if(ultimo && ultimo.grupo && ultimo.nombre &&
+       ALUMNOS[ultimo.grupo] && ALUMNOS[ultimo.grupo].includes(ultimo.nombre)){
+      document.getElementById("selGrupo").value = ultimo.grupo;
+      cargarAlumnos();
+      document.getElementById("selAlumno").value = ultimo.nombre;
+      mostrarAlumno();
+    }
+  } catch(e){}
+});
+
+document.getElementById('selAlumno').addEventListener('change', ()=>{
+  const g = document.getElementById('selGrupo').value;
+  const nombre = document.getElementById('selAlumno').value;
+  if(g && nombre){
+    try { localStorage.setItem("tics1_cuaderno_ultimoAlumno", JSON.stringify({grupo:g, nombre})); } catch(e){}
+  }
+});
+</script>
+</body>
+</html>
